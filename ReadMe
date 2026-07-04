@@ -1,0 +1,57 @@
+# Pendule Simple, mesure de période par photogate
+
+Projet personnel d'été, en lien avec le cours de mécanique UL1MEPY02 (oscillateurs harmoniques et amortis) de la L1 MPM à la SU.
+
+## Objectif
+
+Mesurer la période d'un pendule simple de façon automatisée, à l'aide d'un capteur optique (photogate) relié à un Arduino, et comparer le résultat à la valeur théorique attendue.
+
+## Matériel utilisé
+
+- Arduino Uno R3
+- Photorésistance montée en module LDR pré-monté (S / + / -)
+- Phototransistore
+- Source lumineuse (LED)
+- Structure du pendule : bras rigide + pivot (montage Lego), masse au bout
+
+## Principe de la mesure
+
+Le pendule oscille devant un faisceau lumineux fixe pointé sur un capteur optique. Chaque passage du pendule dans le faisceau modifie la tension lue par l'Arduino sur une entrée analogique.
+Puis en détectant le franchissement d'un seuil de tension, on mesure le temps entre deux passages consécutifs — c'est-à-dire la pseudo-période T de l'oscillation.
+
+### Calibration du seuil
+
+Avant toute mesure, `arduino/calibration.ino` affiche la valeur brute du capteur. On note la valeur en "faisceau libre" et en "faisceau coupé", et le seuil de détection est fixé à la moyenne des deux.
+
+## Utilisation
+
+1. Câbler le montage (voir schéma à ajouter dans `figures/`)
+2. Téléverser `arduino/calibration.ino`, ouvrir le Traceur Série, noter les deux valeurs extrêmes
+3. Reporter le seuil calculé dans `arduino/pendule_periode.ino`
+4. Téléverser `arduino/pendule_periode.ino`, ouvrir le Moniteur Série
+5. Faire osciller le pendule, copier les valeurs de période affichées
+6. Coller les valeurs dans `analyse/periode_LDR.py` et exécuter le script pour obtenir la moyenne, l'écart-type et le graphique
+
+## Résultats
+
+*(à compléter au fur et à mesure des mesures)*
+
+- Période moyenne mesurée : —
+- Écart-type : —
+- Longueur du pendule : —
+- Période théorique (pendule simple, petites oscillations) : $T = 2\pi\sqrt{L/g}$ → —
+- Écart relatif mesure/théorie : —
+
+## Limites de la méthode (photogate simple)
+
+Cette méthode à un seul capteur mesure fiablement la **période**, mais **pas l'amplitude** de façon directe. Quelques observations faites en cours de projet :
+
+- Le signal électrique capté dépend de la **vitesse de passage** du pendule dans le faisceau autant que de sa position — un pendule qui ralentit (amortissement) peut donner un signal dont l'amplitude électrique *augmente*, contre-intuitivement, si le temps de transit dans le faisceau s'allonge.
+- Le bruit ambiant (éclairage de la pièce, notamment les sources à scintillement rapide) peut polluer le signal si le faisceau n'est pas suffisamment concentré et isolé de la lumière parasite — d'où l'usage d'un boîtier occultant.
+- Pour une mesure fiable de l'**amortissement** (décroissance de l'amplitude dans le temps), une méthode vidéo (ex. logiciel Tracker) est plus adaptée, car elle mesure directement la position, indépendamment de la vitesse.
+
+## Pistes d'amélioration
+
+- Comparer les mesures de période obtenues par photogate à un suivi vidéo (Tracker) sur la même expérience
+- Étudier la décroissance de l'amplitude par méthode vidéo, et discuter si elle est mieux modélisée par un frottement visqueux (décroissance exponentielle) ou un frottement sec (décroissance linéaire)
+- Ajouter un schéma du montage (Fritzing ou draw.io) dans `figures/`
